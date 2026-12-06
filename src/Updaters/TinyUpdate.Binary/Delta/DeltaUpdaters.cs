@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
+using TinyUpdate.Binary.Delta.ILDiff;
 using TinyUpdate.Binary.Delta.MsDelta;
 using TinyUpdate.Core.Helper;
 using TinyUpdate.Core.Extensions;
@@ -18,6 +19,7 @@ namespace TinyUpdate.Binary.Delta
         {
             AddDeltaUpdater(new MsDiff());
             AddDeltaUpdater(new BSDiff());
+            AddDeltaUpdater(new ILDiff.ILDiff());
         }
 
         public static void AddDeltaUpdater(IDeltaUpdate deltaUpdater, bool addToTop = false)
