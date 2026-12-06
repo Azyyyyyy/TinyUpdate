@@ -27,9 +27,9 @@ namespace TinyUpdate.Binary
     {
         public BinaryApplier()
         {
-            _logger = LoggingCreator.CreateLogger(GetType().Name);
+            _logger = LogManager.CreateLogger(GetType().Name);
         }
-        private readonly ILogging _logger;
+        private readonly ILogger _logger;
 
         public virtual bool ShouldContainLoader => true;
         public virtual bool ShouldRemoveOldBuilds => true;
@@ -51,7 +51,7 @@ namespace TinyUpdate.Binary
                     continue;
                 }
                 
-                _logger.Information("{0} is an outdated version of this application (Version {1}), deleting...", folder, folderVersion);
+                _logger.Info("{0} is an outdated version of this application (Version {1}), deleting...", folder, folderVersion);
                 try
                 {
                     Directory.Delete(folder, true);
@@ -332,7 +332,7 @@ namespace TinyUpdate.Binary
             //TODO: Remove this when we added Linux support
             if (OSHelper.ActiveOS != OSPlatform.Windows)
             {
-                _logger.Warning("Loader hasn't been added for {0} yet", RuntimeInformation.OSDescription);
+                _logger.Warn("Loader hasn't been added for {0} yet", RuntimeInformation.OSDescription);
                 Cleanup(updateEntry.All, tempFolder, progressReport);
                 return true;
             }
@@ -460,7 +460,7 @@ namespace TinyUpdate.Binary
             //The file shouldn't yet exist, delete it just to be safe
             if (File.Exists(newFile))
             {
-                _logger.Warning("There was a file at {0} when it shouldn't exist at this stage, deleting...", newFile);
+                _logger.Warn("There was a file at {0} when it shouldn't exist at this stage, deleting...", newFile);
                 File.Delete(newFile);
             }
 
@@ -471,7 +471,7 @@ namespace TinyUpdate.Binary
             }
 
             //We wasn't able to hard link, just try to copy the file
-            _logger.Warning("Wasn't able to create hard link, just going to copy the file");
+            _logger.Warn("Wasn't able to create hard link, just going to copy the file");
             try
             {
                 File.Copy(originalFile, newFile);

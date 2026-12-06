@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
@@ -13,7 +13,7 @@ namespace TinyUpdate.Binary.LoadCreator
 {
     public static class LoaderCreatorSource
     {
-        private static readonly ILogging Logger = LoggingCreator.CreateLogger(nameof(LoaderCreatorSource));
+        private static readonly ILogger Logger = LogManager.CreateLogger(nameof(LoaderCreatorSource));
         
         /// <summary>
         /// Creates the loader that will be needed for loading the application
@@ -28,7 +28,7 @@ namespace TinyUpdate.Binary.LoadCreator
         {
             if (OSHelper.ActiveOS != OSPlatform.Windows)
             {
-                Logger.Warning("Not running on Windows, can't create loader from source");
+                Logger.Warn("Not running on Windows, can't create loader from source");
                 return LoadCreateStatus.UnableToCreate;
             }
             
@@ -80,7 +80,7 @@ namespace TinyUpdate.Binary.LoadCreator
             var cmakeLocation = GetCmake();
             if (string.IsNullOrWhiteSpace(toolsFile))
             {
-                Logger.Warning("Unable to find VS Tools. Can't create loader");
+                Logger.Warn("Unable to find VS Tools. Can't create loader");
                 return LoadCreateStatus.Failed;
             }
             toolsFile += @"\VC\Auxiliary\Build\vcvars64.bat";
@@ -91,7 +91,7 @@ namespace TinyUpdate.Binary.LoadCreator
             }
             if (string.IsNullOrWhiteSpace(cmakeLocation))
             {
-                Logger.Warning("Unable to find cmake. Can't create loader");
+                Logger.Warn("Unable to find cmake. Can't create loader");
                 return LoadCreateStatus.Failed;
             }
             using var buildFolder = templateFolder.CreateTemporaryFolder("cmake-build");
@@ -201,7 +201,7 @@ namespace TinyUpdate.Binary.LoadCreator
                 return null;
             }
 
-            Logger.Information("Found VS install ({0}), using that", vsInstall?["Name"]);
+            Logger.Info("Found VS install ({0}), using that", vsInstall?["Name"]);
             return installLocation;
         }
     }

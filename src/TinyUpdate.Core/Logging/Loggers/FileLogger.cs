@@ -12,7 +12,7 @@ namespace TinyUpdate.Core.Logging.Loggers;
 public sealed class FileLogger : ILogger, IDisposable
 {
     private bool _disposed;
-    private readonly Lazy<TextWriter> _fileWriter;
+    internal Lazy<TextWriter> _fileWriter;
 
     public FileLogger(string name, string dir, string file)
     {

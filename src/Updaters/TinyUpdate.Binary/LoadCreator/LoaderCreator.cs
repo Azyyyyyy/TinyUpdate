@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 using TinyUpdate.Core.Temporary;
 
@@ -9,7 +10,7 @@ namespace TinyUpdate.Binary.LoadCreator
 {
     public static class LoaderCreator
     {
-        private static readonly ILogging Logger = LoggingCreator.CreateLogger(nameof(LoaderCreator));
+        private static readonly ILogger Logger = LogManager.CreateLogger(nameof(LoaderCreator));
         internal static readonly Assembly Assembly = typeof(LoaderCreatorSource).GetTypeInfo().Assembly;
 
         //When building from source
@@ -36,7 +37,7 @@ namespace TinyUpdate.Binary.LoadCreator
         {
             if (File.Exists(outputFile))
             {
-                Logger.Warning("Loader file already exists in output. Deleting old loader");
+                Logger.Warn("Loader file already exists in output. Deleting old loader");
                 File.Delete(outputFile);
             }
             path = path.Replace(@"\", @"\\");
@@ -47,7 +48,7 @@ namespace TinyUpdate.Binary.LoadCreator
                 return LoadCreateStatus.Successful;
             }
 
-            Logger.Warning("Unable to use prebuilt loader! (Status: {0})", Enum.GetName(typeof(LoadCreateStatus), prebuiltStatus));
+            Logger.Warn("Unable to use prebuilt loader! (Status: {0})", Enum.GetName(typeof(LoadCreateStatus), prebuiltStatus));
             return LoaderCreatorSource.CreateLoader(tmpFolder, path, iconLocation, outputFile, applicationName);
         }
     }

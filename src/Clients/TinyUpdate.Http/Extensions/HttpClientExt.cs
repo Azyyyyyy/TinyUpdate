@@ -1,13 +1,14 @@
-﻿using System;
+using System;
 using System.Net.Http;
 using System.Threading.Tasks;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 
 namespace TinyUpdate.Http.Extensions
 {
     public static class HttpClientExt
     {
-        private static readonly ILogging Logger = LoggingCreator.CreateLogger(nameof(HttpClientExt));
+        private static readonly ILogger Logger = LogManager.CreateLogger(nameof(HttpClientExt));
         
         public static async Task<HttpResponseMessage?> GetResponseMessage(this HttpClient httpClient, HttpRequestMessage requestMessage)
         {

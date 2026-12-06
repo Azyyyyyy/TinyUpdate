@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using TinyUpdate.Core;
 using TinyUpdate.Core.Helper;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 using TinyUpdate.Core.Temporary;
 using TinyUpdate.Core.Update;
@@ -16,7 +17,7 @@ namespace TinyUpdate.Binary.Delta
     /// </summary>
     public class BSDiff : IDeltaUpdate
     {
-        private readonly ILogging _logger = LoggingCreator.CreateLogger(nameof(MsDelta));
+        private readonly ILogger _logger = LogManager.CreateLogger(nameof(MsDelta));
 
         /// <inheritdoc cref="IDeltaUpdate.Extension"/>
         public string Extension => ".bsdiff";

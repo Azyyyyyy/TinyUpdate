@@ -1,29 +1,30 @@
-﻿using System;
+using System;
 using NUnit.Framework;
 using TinyUpdate.Core.Logging;
 using TinyUpdate.Core.Logging.Loggers;
+using TinyUpdate.Core.Logging.Loggers.Console;
 
 namespace TinyUpdate.Core.Tests.Logging
 {
     [NonParallelizable]
-    public class LoggingCreatorTest
+    public class LogManagerTest
     {
         [Test]
         [Order(0)]
         public void CreateLogger_0LoggersGivesEmptyLogger()
         {
-            var logBuilders = LoggingCreator._logBuilders;
-            LoggingCreator._logBuilders = Array.Empty<LoggingBuilder>();
+            var logBuilders = LogManager.LogBuilders;
+            LogManager.LogBuilders = Array.Empty<LogBuilder>();
 
             try
             {
-                var l = LoggingCreator.CreateLogger(string.Empty);
+                var l = LogManager.CreateLogger(string.Empty);
                 Assert.IsInstanceOf<EmptyLogger>(l,
                     "We should of been given an EmptyLogger but got {0}", nameof(l));
             }
             finally
             {
-                LoggingCreator._logBuilders = logBuilders;
+                LogManager.LogBuilders = logBuilders;
             }
         }
         
@@ -31,18 +32,18 @@ namespace TinyUpdate.Core.Tests.Logging
         [Order(1)]
         public void CreateLogger_1LoggerGivesActualLogger()
         {
-            var oldLoggers = LoggingCreator._logBuilders;
-            LoggingCreator._logBuilders = new LoggingBuilder[] { new DummyLoggerBuilder() };
+            var oldLoggers = LogManager.LogBuilders;
+            LogManager.LogBuilders = new LogBuilder[] { new DummyLoggerBuilder() };
 
             try
             {
-                var l = LoggingCreator.CreateLogger(string.Empty);
+                var l = LogManager.CreateLogger(string.Empty);
                 Assert.IsInstanceOf<DummyLogger>(l,
                     "We should of been given an DummyLogger but got {0}", nameof(l));
             }
             finally
             {
-                LoggingCreator._logBuilders = oldLoggers;
+                LogManager.LogBuilders = oldLoggers;
             }
         }
 
@@ -50,13 +51,13 @@ namespace TinyUpdate.Core.Tests.Logging
         [Order(2)]
         public void CreateLogger_2OrMoreLoggersGivesWrapperLogger()
         {
-            var oldLoggers = LoggingCreator._logBuilders;
-            LoggingCreator._logBuilders = new LoggingBuilder[]
+            var oldLoggers = LogManager.LogBuilders;
+            LogManager.LogBuilders = new LogBuilder[]
             {
                 new DummyLoggerBuilder(),
                 new ConsoleLoggerBuilder()
             };
-            var l = LoggingCreator.CreateLogger(string.Empty);
+            var l = LogManager.CreateLogger(string.Empty);
 
             try
             {
@@ -64,9 +65,9 @@ namespace TinyUpdate.Core.Tests.Logging
                     "We should of been given an WrapperLogger but got {0}", nameof(l));
                 ((IDisposable)l).Dispose();
             
-                Array.Resize(ref LoggingCreator._logBuilders, 3);
-                LoggingCreator._logBuilders[2] = new DisposableDummyLoggerBuilder();
-                l = LoggingCreator.CreateLogger(string.Empty);
+                Array.Resize(ref LogManager.LogBuilders, 3);
+                LogManager.LogBuilders[2] = new DisposableDummyLoggerBuilder();
+                l = LogManager.CreateLogger(string.Empty);
             
                 Assert.IsInstanceOf<WrapperLogger>(l,
                     "We should of been given an WrapperLogger but got {0}", nameof(l));
@@ -74,47 +75,47 @@ namespace TinyUpdate.Core.Tests.Logging
             finally
             {
                 ((IDisposable)l).Dispose();
-                LoggingCreator._logBuilders = oldLoggers;
+                LogManager.LogBuilders = oldLoggers;
             }
         }
 
         [Test]
         public void CreateLogger_CanAddLogBuilder()
         {
-            var oldLoggers = LoggingCreator._logBuilders;
+            var oldLoggers = LogManager.LogBuilders;
             try
             {
-                LoggingCreator.AddLogBuilder(new DummyLoggerBuilder());
+                LogManager.AddLogBuilder(new DummyLoggerBuilder());
             }
             finally
             {
-                LoggingCreator._logBuilders = oldLoggers;
+                LogManager.LogBuilders = oldLoggers;
             }
         }
 
         [Test]
-        [TestCase(LogLevel.Trace, null, true, true, true, true)]
-        [TestCase(LogLevel.Info, null, false, true, true, true)]
-        [TestCase(LogLevel.Warn, null, false, false, true, true)]
-        [TestCase(LogLevel.Error, null, false, false, false, true)]
+        [TestCase(Level.Trace, null, true, true, true, true)]
+        [TestCase(Level.Info, null, false, true, true, true)]
+        [TestCase(Level.Warn, null, false, false, true, true)]
+        [TestCase(Level.Error, null, false, false, false, true)]
         //We set it as error as it should ignore the global level for the "log" level 
-        [TestCase(LogLevel.Error, LogLevel.Trace, true, true, true, true)]
-        [TestCase(LogLevel.Error, LogLevel.Info, false, true, true, true)]
-        [TestCase(LogLevel.Error, LogLevel.Warn, false, false, true, true)]
-        [TestCase(LogLevel.Error, LogLevel.Error, false, false, false, true)]
+        [TestCase(Level.Error, Level.Trace, true, true, true, true)]
+        [TestCase(Level.Error, Level.Info, false, true, true, true)]
+        [TestCase(Level.Error, Level.Warn, false, false, true, true)]
+        [TestCase(Level.Error, Level.Error, false, false, false, true)]
         public void CreateLogger_ShouldProcessReturnCorrectly(
-            LogLevel globalLevel,
-            LogLevel? level,
+            Level globalLevel,
+            Level? level,
             bool expectedTrace,
             bool expectedInfo,
             bool expectedWarn,
             bool expectedError)
         {
-            LoggingCreator.GlobalLevel = globalLevel;
-            Assert.True(LoggingCreator.ShouldProcess(level, LogLevel.Trace) == expectedTrace);
-            Assert.True(LoggingCreator.ShouldProcess(level, LogLevel.Info) == expectedInfo);
-            Assert.True(LoggingCreator.ShouldProcess(level, LogLevel.Warn) == expectedWarn);
-            Assert.True(LoggingCreator.ShouldProcess(level, LogLevel.Error) == expectedError);
+            LogManager.GlobalLevel = globalLevel;
+            Assert.True(LogManager.ShouldProcess(level, Level.Trace) == expectedTrace);
+            Assert.True(LogManager.ShouldProcess(level, Level.Info) == expectedInfo);
+            Assert.True(LogManager.ShouldProcess(level, Level.Warn) == expectedWarn);
+            Assert.True(LogManager.ShouldProcess(level, Level.Error) == expectedError);
         }
         
         [Test]

@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 using SemVersion;
 
@@ -14,7 +15,7 @@ namespace TinyUpdate.Binary.Extensions
     /// </summary>
     public static class PathExt
     {
-        private static readonly ILogging Logger = LoggingCreator.CreateLogger(nameof(PathExt));
+        private static readonly ILogger Logger = LogManager.CreateLogger(nameof(PathExt));
 
         /// <summary>
         /// This returns the folder that the application should be in based on the version

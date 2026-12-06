@@ -1,9 +1,10 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using TinyUpdate.Core;
 using TinyUpdate.Core.Update;
 using TinyUpdate.Github.GraphQl;
 using TinyUpdate.Github.Rest;
 using TinyUpdate.Http;
+using TinyUpdate.Core.Extensions;
 
 namespace TinyUpdate.Github
 {
@@ -37,7 +38,7 @@ namespace TinyUpdate.Github
             var canUseGraphQl = useGraphQl && !string.IsNullOrWhiteSpace(personalToken);
             if (!canUseGraphQl)
             {
-                Logger.Warning("No personal token was given, going to fall back to REST");
+                Logger.Warn("No personal token was given, going to fall back to REST");
             }
 
             //Get what api we should use and setup httpClient

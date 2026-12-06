@@ -62,7 +62,7 @@ namespace TinyUpdate.Http
             double bytesWritten = 0;
 
             //Download the file
-            Logger.Information("Downloading file {0} ({1})", releaseEntry.Filename, releaseEntry.FileLocation);
+            Logger.Info("Downloading file {0} ({1})", releaseEntry.Filename, releaseEntry.FileLocation);
             var successfullyDownloaded = await DownloadUpdateInter(releaseEntry, i =>
             {
                 bytesWritten += i;
@@ -101,7 +101,7 @@ namespace TinyUpdate.Http
                 //Delete the file if it already exists
                 if (File.Exists(releaseEntry.FileLocation))
                 {
-                    Logger.Warning("{0} already exists, going to delete it", releaseEntry.FileLocation);
+                    Logger.Warn("{0} already exists, going to delete it", releaseEntry.FileLocation);
                     File.Delete(releaseEntry.FileLocation);
                 }
             

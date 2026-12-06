@@ -17,7 +17,7 @@ namespace TinyUpdate.Github
     public abstract class GithubApi
     {
         protected readonly HttpClient HttpClient;
-        protected readonly ILogging Logger;
+        protected readonly ILogger Logger;
         private readonly GithubUpdateClient _githubClient;
         private ApplicationMetadata ApplicationMetadata => _githubClient.AppMetadata;
 
@@ -30,7 +30,7 @@ namespace TinyUpdate.Github
         protected GithubApi(GithubUpdateClient githubClient, HttpClient httpClient, string apiEndpoint)
         {
             _githubClient = githubClient ?? throw new ArgumentNullException(nameof(githubClient));
-            Logger = LoggingCreator.CreateLogger(GetType().Name);
+            Logger = LogManager.CreateLogger(GetType().Name);
 
             HttpClient = httpClient;
             HttpClient.BaseAddress = new Uri(apiEndpoint);
@@ -82,7 +82,7 @@ namespace TinyUpdate.Github
             {
                 if (_rateLimitTime > DateTime.Now)
                 {
-                    Logger.Warning("We are still in the rate limit timeframe (Resets at {0}), not going to try this request", _rateLimitTime);
+                    Logger.Warn("We are still in the rate limit timeframe (Resets at {0}), not going to try this request", _rateLimitTime);
                     return null;
                 }
                 //Null it if we no-longer are in the rate limit timeframe

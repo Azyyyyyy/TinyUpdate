@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using TinyUpdate.Core.Update;
 using TinyUpdate.Create.Helper;
+using TinyUpdate.Core.Extensions;
 // ReSharper disable InconsistentNaming
 
 namespace TinyUpdate.Create.AssemblyHelper
@@ -87,7 +88,7 @@ namespace TinyUpdate.Create.AssemblyHelper
             var assemblyName = assembly.GetName().Name;
             if (string.IsNullOrWhiteSpace(assemblyName))
             {
-                Logger.Warning("Don't have assembly name, skipping...");
+                Logger.Warn("Don't have assembly name, skipping...");
                 return;
             }
 

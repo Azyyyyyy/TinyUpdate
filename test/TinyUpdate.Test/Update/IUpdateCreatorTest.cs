@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using SemVersion;
 using TinyUpdate.Core;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 using TinyUpdate.Core.Update;
 
@@ -8,11 +9,11 @@ namespace TinyUpdate.Test.Update
 {
     public class IUpdateCreatorTest
     {
-        private readonly ILogging _logger;
+        private readonly ILogger _logger;
         private readonly IUpdateCreator _updateCreator;
         public IUpdateCreatorTest(IUpdateCreator updateCreator)
         {
-            _logger = LoggingCreator.CreateLogger(GetType().Name);
+            _logger = LogManager.CreateLogger(GetType().Name);
             _updateCreator = updateCreator;
         }
         

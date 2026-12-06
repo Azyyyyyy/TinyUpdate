@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading.Tasks;
 using SharpCompress.Compressors;
 using SharpCompress.Compressors.BZip2;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 
 // Squirrel.Bsdiff: Adapted from https://github.com/LogosBible/bsdiff.net/blob/master/src/bsdiff/BinaryPatchUtility.cs
@@ -57,7 +58,7 @@ namespace TinyUpdate.Binary
     */
     internal static class BinaryPatchUtility
     {
-        private static readonly ILogging Logger = LoggingCreator.CreateLogger(nameof(BinaryPatchUtility));
+        private static readonly ILogger Logger = LogManager.CreateLogger(nameof(BinaryPatchUtility));
 
         /// <summary>
         /// Creates a binary patch (in <a href="http://www.daemonology.net/bsdiff/">bsdiff</a> format) that can be used

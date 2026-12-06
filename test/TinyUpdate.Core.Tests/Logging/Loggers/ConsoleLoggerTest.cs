@@ -1,8 +1,7 @@
 ﻿using System;
 using System.IO;
 using NUnit.Framework;
-using TinyUpdate.Core.Extensions;
-using TinyUpdate.Core.Logging.Loggers;
+using TinyUpdate.Core.Logging.Loggers.Console;
 
 namespace TinyUpdate.Core.Tests.Logging.Loggers
 {
@@ -30,10 +29,7 @@ namespace TinyUpdate.Core.Tests.Logging.Loggers
         public ConsoleLoggerTest() : base(new ConsoleLoggerBuilder())
         { }
 
-        protected override string GetExceptionMessage(Exception e, object?[] props)
-        {
-            return e.Message + string.Format(ILoggingHelper.GetPropertyDetails(props) ?? string.Empty, props);
-        }
+        protected override string GetExceptionMessage(Exception e, object?[] props) => e.Message;
 
         protected override string GetWholeOutput() => _stream.ToString();
     }

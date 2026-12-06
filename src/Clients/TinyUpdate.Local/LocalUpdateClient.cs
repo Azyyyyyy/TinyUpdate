@@ -22,7 +22,7 @@ namespace TinyUpdate.Local
             _changelogKind = changelogKind;
             if (!Directory.Exists(folderLocation))
             {
-                Logger.Warning("{0} directory doesn't exist, this will cause this UpdateClient to not function", folderLocation);
+                Logger.Warn("{0} directory doesn't exist, this will cause this UpdateClient to not function", folderLocation);
             }
         }
 
@@ -48,7 +48,7 @@ namespace TinyUpdate.Local
             //No need to copy the file if it's what we expect already
             if (releaseEntry.IsValidReleaseEntry(AppMetadata.ApplicationVersion, true))
             {
-                Logger.Information("{0} already exists and is what we expect, working with that", releaseEntry.FileLocation);
+                Logger.Info("{0} already exists and is what we expect, working with that", releaseEntry.FileLocation);
                 return true;
             }
 

@@ -1,4 +1,4 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using TinyUpdate.Core.Logging;
 using TinyUpdate.Test;
 
@@ -10,7 +10,7 @@ namespace TinyUpdate.Binary.Tests
         [OneTimeSetUp]
         public void RunBeforeAnyTests()
         {
-            LoggingCreator.AddLogBuilder(new TestLoggerBuilder());
+            LogManager.AddLogBuilder(new TestLoggerBuilder());
         }
     }
 }

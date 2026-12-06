@@ -1,5 +1,6 @@
-﻿using TinyUpdate.Core.Update;
+using TinyUpdate.Core.Update;
 using TinyUpdate.Create.Helper;
+using TinyUpdate.Core.Extensions;
 
 namespace TinyUpdate.Create
 {

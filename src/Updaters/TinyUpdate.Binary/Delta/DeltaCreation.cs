@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using TinyUpdate.Binary.Extensions;
 using TinyUpdate.Core.Helper;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 using TinyUpdate.Core.Temporary;
 using TinyUpdate.Core.Update;
@@ -17,7 +18,7 @@ namespace TinyUpdate.Binary.Delta
     /// </summary>
     public static class DeltaCreation
     {
-        private static readonly ILogging Logging = LoggingCreator.CreateLogger(nameof(DeltaCreation));
+        private static readonly ILogger Logging = LogManager.CreateLogger(nameof(DeltaCreation));
         private static readonly Dictionary<OSPlatform, IReadOnlyList<IDeltaUpdate>> CachedUpdaters = new Dictionary<OSPlatform, IReadOnlyList<IDeltaUpdate>>();
         private static object _updaterLock = new object();
         
@@ -85,7 +86,7 @@ namespace TinyUpdate.Binary.Delta
                 }
                 else
                 {
-                    Logging.Warning("{0} was unable to make a delta file for {1}", 
+                    Logging.Warn("{0} was unable to make a delta file for {1}", 
                         nameof(deltaUpdater), baseFileLocation.GetRelativePath(newFileLocation));
                     deltaFile.Dispose();
                 }
@@ -125,7 +126,7 @@ namespace TinyUpdate.Binary.Delta
                 x.DeltaFileLocation?.Dispose();
             });
 
-            Logging.Information("{0} was the best option for a delta update, returning the data from it", deltaResult.Extension);
+            Logging.Info("{0} was the best option for a delta update, returning the data from it", deltaResult.Extension);
             extension = deltaResult.Extension;
             deltaFileStream = deltaResult.Stream;
 

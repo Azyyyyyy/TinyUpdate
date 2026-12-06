@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using TinyUpdate.Binary.Delta.MsDelta;
 using TinyUpdate.Core.Helper;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 using TinyUpdate.Core.Update;
 
@@ -10,7 +11,7 @@ namespace TinyUpdate.Binary.Delta
 {
     public static class DeltaUpdaters
     {
-        private static readonly ILogging Logger = LoggingCreator.CreateLogger(nameof(DeltaUpdaters));
+        private static readonly ILogger Logger = LogManager.CreateLogger(nameof(DeltaUpdaters));
         private static readonly List<IDeltaUpdate> _updaters = new List<IDeltaUpdate>(2);
 
         static DeltaUpdaters()

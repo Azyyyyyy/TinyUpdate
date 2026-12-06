@@ -1,49 +1,38 @@
 ﻿using System;
+using System.Runtime.CompilerServices;
 using TinyUpdate.Core.Logging;
 
 namespace TinyUpdate.Core.Tests.Logging
 {
-    internal class DisposableDummyLogger : ILogging, IDisposable
+    internal class DisposableDummyLogger : ILogger, IDisposable
     {
         public DisposableDummyLogger(string name)
         {
             Name = name;
         }
-        
+
         public string Name { get; }
-        public LogLevel? LogLevel { get; set; }
-        public void Debug(string message, params object?[] propertyValues)
-        {
-            throw new NotImplementedException();
-        }
+        public Level? LogLevel { get; set; }
+        public bool HasStringHandler => false;
 
-        public void Information(string message, params object?[] propertyValues)
-        {
-            throw new NotImplementedException();
-        }
+        public ILogInterpolatedStringHandler? MakeStringHandler(Level level, int literalLength, int formattedCount) => null;
 
-        public void Warning(string message, params object?[] propertyValues)
-        {
-            throw new NotImplementedException();
-        }
+        public void Log(Exception e) => throw new NotImplementedException();
+        public void Log(Level level, string message) => throw new NotImplementedException();
+        public void Log(Level level, string message, object?[]? prams) => throw new NotImplementedException();
 
-        public void Error(string message, params object?[] propertyValues)
-        {
+#if NET6_0_OR_GREATER
+        public void Log(Level level, [InterpolatedStringHandlerArgument("", "level")] LogInterpolatedStringHandler builder) =>
             throw new NotImplementedException();
-        }
-
-        public void Error(Exception e, params object?[] propertyValues)
-        {
-            throw new NotImplementedException();
-        }
+#endif
 
         public void Dispose()
         {
         }
     }
-    
-    internal class DisposableDummyLoggerBuilder : LoggingBuilder
+
+    internal class DisposableDummyLoggerBuilder : LogBuilder
     {
-        public override ILogging CreateLogger(string name) => new DummyLogger(name);
+        public override ILogger CreateLogger(string name) => new DummyLogger(name);
     }
 }

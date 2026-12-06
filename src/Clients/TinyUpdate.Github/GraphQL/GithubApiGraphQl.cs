@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using TinyUpdate.Core;
 using TinyUpdate.Core.Update;
+using TinyUpdate.Core.Extensions;
 
 namespace TinyUpdate.Github.GraphQl
 {
@@ -93,7 +94,7 @@ namespace TinyUpdate.Github.GraphQl
                 return null;
             }
 
-            Logger.Information("RELEASES file found in newest github release, downloading if it doesn't yet exist on disk");
+            Logger.Info("RELEASES file found in newest github release, downloading if it doesn't yet exist on disk");
             return await DownloadAndParseReleaseFile(release.TagName, releaseFile.Size, releaseFile.DownloadUrl, grabDeltaUpdates);
         }
 
@@ -134,7 +135,7 @@ namespace TinyUpdate.Github.GraphQl
             using var response = await GetResponseMessage(request);
             if (response != null)
             {
-                Logger.Information("Got response, reading response...");
+                Logger.Info("Got response, reading response...");
                 return await JsonSerializer.DeserializeAsync<GithubReleaseGraphQl>(await response.Content.ReadAsStreamAsync());
             }
 

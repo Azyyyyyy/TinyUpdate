@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -13,8 +13,8 @@ namespace TinyUpdate.Core.Tests.Logging
     [NonParallelizable]
     // ReSharper disable once InconsistentNaming
     public abstract class ILoggingTest<TLogger, TBuilder> 
-        where TLogger : ILogging
-        where TBuilder : LoggingBuilder
+        where TLogger : ILogger
+        where TBuilder : LogBuilder
     {
         protected TLogger Logger;
         private readonly TBuilder _builder;
@@ -30,10 +30,10 @@ namespace TinyUpdate.Core.Tests.Logging
         public async Task LogCorrectlyOnGlobalTrace()
         {
             Logger.LogLevel = null;
-            LoggingCreator.GlobalLevel = LogLevel.Trace;
+            LogManager.GlobalLevel = Level.Trace;
             await TestLogging_Output(() => Logger.Debug("Test"));
-            await TestLogging_Output(() => Logger.Information("Test"));
-            await TestLogging_Output(() => Logger.Warning("Test"));
+            await TestLogging_Output(() => Logger.Info("Test"));
+            await TestLogging_Output(() => Logger.Warn("Test"));
             await TestLogging_Output(() => Logger.Error("Test"));
             await TestLogging_Output(() => Logger.Error(new Exception()));
         }
@@ -42,10 +42,10 @@ namespace TinyUpdate.Core.Tests.Logging
         public async Task LogCorrectlyOnGlobalInfo()
         {
             Logger.LogLevel = null;
-            LoggingCreator.GlobalLevel = LogLevel.Info;
+            LogManager.GlobalLevel = Level.Info;
             await TestLogging_NoOutput(() => Logger.Debug("Test"));
-            await TestLogging_Output(() => Logger.Information("Test"));
-            await TestLogging_Output(() => Logger.Warning("Test"));
+            await TestLogging_Output(() => Logger.Info("Test"));
+            await TestLogging_Output(() => Logger.Warn("Test"));
             await TestLogging_Output(() => Logger.Error("Test"));
             await TestLogging_Output(() => Logger.Error(new Exception()));
         }
@@ -54,10 +54,10 @@ namespace TinyUpdate.Core.Tests.Logging
         public async Task LogCorrectlyOnGlobalWarn()
         {
             Logger.LogLevel = null;
-            LoggingCreator.GlobalLevel = LogLevel.Warn;
+            LogManager.GlobalLevel = Level.Warn;
             await TestLogging_NoOutput(() => Logger.Debug("Test"));
-            await TestLogging_NoOutput(() => Logger.Information("Test"));
-            await TestLogging_Output(() => Logger.Warning("Test"));
+            await TestLogging_NoOutput(() => Logger.Info("Test"));
+            await TestLogging_Output(() => Logger.Warn("Test"));
             await TestLogging_Output(() => Logger.Error("Test"));
             await TestLogging_Output(() => Logger.Error(new Exception()));
         }
@@ -66,24 +66,24 @@ namespace TinyUpdate.Core.Tests.Logging
         public async Task LogCorrectlyOnGlobalError()
         {
             Logger.LogLevel = null;
-            LoggingCreator.GlobalLevel = LogLevel.Error;
+            LogManager.GlobalLevel = Level.Error;
             await TestLogging_NoOutput(() => Logger.Debug("Test"));
-            await TestLogging_NoOutput(() => Logger.Information("Test"));
-            await TestLogging_NoOutput(() => Logger.Warning("Test"));
+            await TestLogging_NoOutput(() => Logger.Info("Test"));
+            await TestLogging_NoOutput(() => Logger.Warn("Test"));
             await TestLogging_Output(() => Logger.Error("Test"));
             await TestLogging_Output(() => Logger.Error(new Exception()));
         }
 
-        //NOTE: We do 'LoggingCreator.GlobalLevel = LogLevel.Error;' here because it should ignore the GlobalLevel and go by it's log level
+        //NOTE: We do 'LogManager.GlobalLevel = Level.Error;' here because it should ignore the GlobalLevel and go by it's log level
 
         [Test]
         public async Task LogCorrectlyOnTrace()
         {
-            Logger.LogLevel = LogLevel.Trace;
-            LoggingCreator.GlobalLevel = LogLevel.Error;
+            Logger.LogLevel = Level.Trace;
+            LogManager.GlobalLevel = Level.Error;
             await TestLogging_Output(() => Logger.Debug("Test"));
-            await TestLogging_Output(() => Logger.Information("Test"));
-            await TestLogging_Output(() => Logger.Warning("Test"));
+            await TestLogging_Output(() => Logger.Info("Test"));
+            await TestLogging_Output(() => Logger.Warn("Test"));
             await TestLogging_Output(() => Logger.Error("Test"));
             await TestLogging_Output(() => Logger.Error(new Exception()));
         }
@@ -91,11 +91,11 @@ namespace TinyUpdate.Core.Tests.Logging
         [Test]
         public async Task LogCorrectlyOnInfo()
         {
-            Logger.LogLevel = LogLevel.Info;
-            LoggingCreator.GlobalLevel = LogLevel.Error;
+            Logger.LogLevel = Level.Info;
+            LogManager.GlobalLevel = Level.Error;
             await TestLogging_NoOutput(() => Logger.Debug("Test"));
-            await TestLogging_Output(() => Logger.Information("Test"));
-            await TestLogging_Output(() => Logger.Warning("Test"));
+            await TestLogging_Output(() => Logger.Info("Test"));
+            await TestLogging_Output(() => Logger.Warn("Test"));
             await TestLogging_Output(() => Logger.Error("Test"));
             await TestLogging_Output(() => Logger.Error(new Exception()));
         }
@@ -103,11 +103,11 @@ namespace TinyUpdate.Core.Tests.Logging
         [Test]
         public async Task LogCorrectlyOnWarn()
         {
-            Logger.LogLevel = LogLevel.Warn;
-            LoggingCreator.GlobalLevel = LogLevel.Error;
+            Logger.LogLevel = Level.Warn;
+            LogManager.GlobalLevel = Level.Error;
             await TestLogging_NoOutput(() => Logger.Debug("Test"));
-            await TestLogging_NoOutput(() => Logger.Information("Test"));
-            await TestLogging_Output(() => Logger.Warning("Test"));
+            await TestLogging_NoOutput(() => Logger.Info("Test"));
+            await TestLogging_Output(() => Logger.Warn("Test"));
             await TestLogging_Output(() => Logger.Error("Test"));
             await TestLogging_Output(() => Logger.Error(new Exception()));
         }
@@ -115,11 +115,11 @@ namespace TinyUpdate.Core.Tests.Logging
         [Test]
         public async Task LogCorrectlyOnError()
         {
-            Logger.LogLevel = LogLevel.Error;
-            LoggingCreator.GlobalLevel = LogLevel.Error;
+            Logger.LogLevel = Level.Error;
+            LogManager.GlobalLevel = Level.Error;
             await TestLogging_NoOutput(() => Logger.Debug("Test"));
-            await TestLogging_NoOutput(() => Logger.Information("Test"));
-            await TestLogging_NoOutput(() => Logger.Warning("Test"));
+            await TestLogging_NoOutput(() => Logger.Info("Test"));
+            await TestLogging_NoOutput(() => Logger.Warn("Test"));
             await TestLogging_Output(() => Logger.Error("Test"));
             await TestLogging_Output(() => Logger.Error(new Exception()));
         }
@@ -128,7 +128,7 @@ namespace TinyUpdate.Core.Tests.Logging
         public void CreateMultipleLoggers()
         {
             var redoTest = true;
-            LoggingCreator.GlobalLevel = LogLevel.Trace;
+            LogManager.GlobalLevel = Level.Trace;
             while (true)
             {
                 var logger1 = MakeLogger();
@@ -179,7 +179,7 @@ namespace TinyUpdate.Core.Tests.Logging
         {
             CheckIDisposable();
             
-            LoggingCreator.GlobalLevel = LogLevel.Trace;
+            LogManager.GlobalLevel = Level.Trace;
             var logger1 = MakeLogger();
             var logger2 = MakeLogger();
             var logger3 = MakeLogger();
@@ -204,7 +204,7 @@ namespace TinyUpdate.Core.Tests.Logging
         {
             CheckIDisposable();
 
-            LoggingCreator.GlobalLevel = LogLevel.Trace;
+            LogManager.GlobalLevel = Level.Trace;
             var firstDispose = true;
             TLogger logger1;
             TLogger logger2;
@@ -239,7 +239,7 @@ namespace TinyUpdate.Core.Tests.Logging
         [Repeat(100)]
         public void IsThreadSafe()
         {
-            LoggingCreator.GlobalLevel = LogLevel.Trace;
+            LogManager.GlobalLevel = Level.Trace;
             Logger.LogLevel = null;
 
             //We also want to spin a load of threads for the same reason
@@ -287,7 +287,7 @@ namespace TinyUpdate.Core.Tests.Logging
         [Test]
         public async Task PropertiesFormatCorrectly()
         {
-            LoggingCreator.GlobalLevel = LogLevel.Trace;
+            LogManager.GlobalLevel = Level.Trace;
             Logger.LogLevel = null;
             
             const string testMessage = "This is a {0} which should show 'true' in the brackets ({1}) and was made by {2}";
@@ -299,10 +299,10 @@ namespace TinyUpdate.Core.Tests.Logging
             var debugMessage = await WaitForLog(() => Logger.Debug(testMessage, objects));
             Assert.True(debugMessage.Contains(expectedResult), "We didn't get the expected result but {0}", debugMessage);
             
-            var infoMessage = await WaitForLog(() => Logger.Information(testMessage, objects));
+            var infoMessage = await WaitForLog(() => Logger.Info(testMessage, objects));
             Assert.True(infoMessage.Contains(expectedResult), "We didn't get the expected result but {0}", infoMessage);
             
-            var warnMessage = await WaitForLog(() => Logger.Warning(testMessage, objects));
+            var warnMessage = await WaitForLog(() => Logger.Warn(testMessage, objects));
             Assert.True(warnMessage.Contains(expectedResult), "We didn't get the expected result but {0}", warnMessage);
             
             var errorMessage = await WaitForLog(() => Logger.Error(testMessage, objects));
@@ -329,13 +329,13 @@ namespace TinyUpdate.Core.Tests.Logging
         private async Task TestLogging_Output(Action action)
         {
             Assert.True(
-                await DoesLogOutput(action), "{0} should of outputted but it didn't (Global Level: {1}, Logger Level: {2})", _loggerName, LoggingCreator.GlobalLevel, Logger.LogLevel);
+                await DoesLogOutput(action), "{0} should of outputted but it didn't (Global Level: {1}, Logger Level: {2})", _loggerName, LogManager.GlobalLevel, Logger.LogLevel);
         }
 
         private async Task TestLogging_NoOutput(Action action)
         {
             Assert.False(
-                await DoesLogOutput(action), "{0} shouldn't of outputted but it did (Global Level: {1}, Logger Level: {2})", _loggerName, LoggingCreator.GlobalLevel, Logger.LogLevel);
+                await DoesLogOutput(action), "{0} shouldn't of outputted but it did (Global Level: {1}, Logger Level: {2})", _loggerName, LogManager.GlobalLevel, Logger.LogLevel);
         }
     }
 }

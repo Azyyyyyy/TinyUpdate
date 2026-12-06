@@ -1,16 +1,17 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using TinyUpdate.Core.Helper;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 
 namespace TinyUpdate.Binary.LoadCreator
 {
     public static class LoaderCreatorPrebuilt
     {
-        private static readonly ILogging Logger = LoggingCreator.CreateLogger(nameof(LoaderCreatorSource));
+        private static readonly ILogger Logger = LogManager.CreateLogger(nameof(LoaderCreatorSource));
         private const string Pathline = "{APPLICATIONLOCATION}";
 
         /// <summary>
@@ -26,12 +27,12 @@ namespace TinyUpdate.Binary.LoadCreator
             //Check that we should create a loader (As we currently only have one for Windows) 
             if (intendedOs.HasValue && intendedOs.Value != OSPlatform.Windows)
             {
-                Logger.Warning("Tried to make loader for {0} but we can only make a loader for Windows right now!", intendedOs.Value);
+                Logger.Warn("Tried to make loader for {0} but we can only make a loader for Windows right now!", intendedOs.Value);
                 return LoadCreateStatus.UnableToCreate;
             }
             if (!intendedOs.HasValue && OSHelper.ActiveOS != OSPlatform.Windows)
             {
-                Logger.Warning("We are not running on Windows, not going to create loader when we are unsure if this update is for Windows");
+                Logger.Warn("We are not running on Windows, not going to create loader when we are unsure if this update is for Windows");
                 return LoadCreateStatus.UnableToCreate;
             }
             

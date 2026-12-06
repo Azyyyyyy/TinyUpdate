@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -35,7 +35,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         private readonly List<string> _sharedAssemblies;
         private readonly List<string> _assemblyProbingDirectories = new();
 
-        private readonly ILogging _logging = LoggingCreator.CreateLogger(nameof(SharedAssemblyLoadContext));
+        private readonly ILogger _logging = LogManager.CreateLogger(nameof(SharedAssemblyLoadContext));
 
         private readonly string _mainLibName;
         private string _mainLibFramework = null!;

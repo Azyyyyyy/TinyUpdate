@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using SemVersion;
+using TinyUpdate.Core.Extensions;
 
 namespace TinyUpdate.Create.Helper
 {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using TinyUpdate.Core.Logging;
@@ -7,8 +7,8 @@ namespace TinyUpdate.Core.Tests.Logging
 {
     // ReSharper disable once InconsistentNaming
     public abstract class ILoggingTestByEvent<TLogger, TBuilder> : ILoggingTest<TLogger, TBuilder>
-        where TLogger : ILogging
-        where TBuilder : LoggingBuilder
+        where TLogger : ILogger
+        where TBuilder : LogBuilder
     {
         protected ILoggingTestByEvent(TBuilder builder) : base(builder)
         { }

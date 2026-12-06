@@ -26,9 +26,9 @@ namespace TinyUpdate.Binary
     {
         public BinaryCreator()
         {
-            _logger = LoggingCreator.CreateLogger(GetType().Name);
+            _logger = LogManager.CreateLogger(GetType().Name);
         }
-        private readonly ILogging _logger;
+        private readonly ILogger _logger;
         
         public virtual string Extension => ".tuup";
 
@@ -83,7 +83,7 @@ namespace TinyUpdate.Binary
             var deltaFiles = new List<string>(sameFiles.Length);
 
             //First process any files that didn't change, don't even count them in the progress as it will be quick af
-            _logger.Information("Processing files that are in both versions");
+            _logger.Info("Processing files that are in both versions");
             foreach (var maybeDeltaFile in sameFiles)
             {
                 _logger.Debug("Processing possible delta file {0}", maybeDeltaFile);
@@ -107,7 +107,7 @@ namespace TinyUpdate.Binary
                     progressReport.ProcessedFile();
                     continue;
                 }
-                _logger.Warning("We wasn't able to add {0} as a file that was unchanged, adding as a \"new\" file",
+                _logger.Warn("We wasn't able to add {0} as a file that was unchanged, adding as a \"new\" file",
                     maybeDeltaFile);
 
                 //We wasn't able to add the file as a pointer, try to add it as a new file
@@ -123,7 +123,7 @@ namespace TinyUpdate.Binary
 
             //TODO: add "moved files"
             //Now process files that was added into the new version
-            _logger.Information("Processing files that only exist in the new version");
+            _logger.Info("Processing files that only exist in the new version");
             foreach (var newFile in newFiles)
             {
                 _logger.Debug("Processing new file {0}", newFile);
@@ -161,7 +161,7 @@ namespace TinyUpdate.Binary
                     }
 
                     //If we can't make the file as a delta file try to create it as a "new" file
-                    _logger.Warning("Wasn't able to make delta file, adding file as \"new\" file");
+                    _logger.Warn("Wasn't able to make delta file, adding file as \"new\" file");
                     using var fileStream = File.OpenRead(Path.Combine(newVersionLocation, deltaFileLocation));
                     if (AddNewFile(zipArchive, fileStream, deltaFile))
                     {
@@ -198,7 +198,7 @@ namespace TinyUpdate.Binary
             progressReport.ProcessedFile();
 
             //We have created the delta file if we get here, do cleanup and then report as success!
-            _logger.Information("We are done with creating the delta file, cleaning up");
+            _logger.Info("We are done with creating the delta file, cleaning up");
             Cleanup();
             return true;
         }
@@ -267,7 +267,7 @@ namespace TinyUpdate.Binary
         {
             if (File.Exists(updateFileLocation))
             {
-                _logger.Warning("{0} already exists, deleting...", updateFileLocation);
+                _logger.Warn("{0} already exists, deleting...", updateFileLocation);
                 File.Delete(updateFileLocation);
             }
 
@@ -336,7 +336,7 @@ namespace TinyUpdate.Binary
             {
                 if (string.IsNullOrWhiteSpace(file))
                 {
-                    _logger.Warning("We somehow got an entry for {0} which was nothing", outputLocation);
+                    _logger.Warn("We somehow got an entry for {0} which was nothing", outputLocation);
                     continue;
                 }
                 
@@ -383,7 +383,7 @@ namespace TinyUpdate.Binary
                         extensionEnd: "load");
                 if (!deltaSuccessful)
                 {
-                    _logger.Warning("Wasn't able to diff loader, just going to add the load in as normal");
+                    _logger.Warn("Wasn't able to diff loader, just going to add the load in as normal");
                 }
                 fileArch.Dispose();
                 return deltaSuccessful || AddFile();
@@ -446,7 +446,7 @@ namespace TinyUpdate.Binary
              as it's not worth making it a delta file (Will take more time and processing power then just copying on the user's device)*/
             if ((deltaFileStream?.Length ?? new FileInfo(tmpDeltaFile.Location).Length) >= newFilesize)
             {
-                _logger.Warning("{0} will take up more space as a delta file then as a \"new\" file, failing to trigger it being added as a new file", baseFileLocation.GetRelativePath(newFileLocation));
+                _logger.Warn("{0} will take up more space as a delta file then as a \"new\" file, failing to trigger it being added as a new file", baseFileLocation.GetRelativePath(newFileLocation));
                 newFileStream.Dispose();
                 deltaFileStream?.Dispose();
                 return false;

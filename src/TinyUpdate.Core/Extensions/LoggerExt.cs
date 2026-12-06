@@ -11,19 +11,19 @@ public static partial class LoggerExt
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Debug(this ILogger logger, string message) => logger.Log(Level.Trace, message);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static void Debug(this ILogger logger, string message, object?[]? prams) => logger.Log(Level.Trace, message, prams);
+    public static void Debug(this ILogger logger, string message, params object?[] prams) => logger.Log(Level.Trace, message, prams);
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Info(this ILogger logger, string message) => logger.Log(Level.Info, message);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static void Info(this ILogger logger, string message, params object?[]? prams) => logger.Log(Level.Info, message, prams);
+    public static void Info(this ILogger logger, string message, params object?[] prams) => logger.Log(Level.Info, message, prams);
 
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Warn(this ILogger logger, string message) => logger.Log(Level.Warn, message);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static void Warn(this ILogger logger, string message, params object?[]? prams) => logger.Log(Level.Warn, message, prams);
+    public static void Warn(this ILogger logger, string message, params object?[] prams) => logger.Log(Level.Warn, message, prams);
 }
 
 public static partial class LoggerExt
@@ -31,7 +31,11 @@ public static partial class LoggerExt
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Error(this ILogger logger, string message) => logger.Log(Level.Error, message);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static void Error(this ILogger logger, string message, params object?[]? prams) => logger.Log(Level.Error, message, prams);
+    public static void Error(this ILogger logger, string message, params object?[] prams) => logger.Log(Level.Error, message, prams);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void Error(this ILogger logger, Exception e) => logger.Log(e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void Error(this ILogger logger, Exception e, params object?[] _) => logger.Log(e);
     
     public static string GetShortCode(this Level level)
     {

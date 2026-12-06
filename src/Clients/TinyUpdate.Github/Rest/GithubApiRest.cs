@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using TinyUpdate.Core;
 using TinyUpdate.Core.Update;
+using TinyUpdate.Core.Extensions;
 
 namespace TinyUpdate.Github.Rest
 {
@@ -36,7 +37,7 @@ namespace TinyUpdate.Github.Rest
             }
 
             //Download the release file for us to go through it!
-            Logger.Information("RELEASES file found in newest github release, downloading if it doesn't yet exist on disk");
+            Logger.Info("RELEASES file found in newest github release, downloading if it doesn't yet exist on disk");
             return await DownloadAndParseReleaseFile(releases.TagName, release.Size, release.BrowserDownloadUrl, grabDeltaUpdates);
         }
 
@@ -81,7 +82,7 @@ namespace TinyUpdate.Github.Rest
 
             if (response.IsSuccessStatusCode)
             {
-                Logger.Information("Got response, reading response...");
+                Logger.Info("Got response, reading response...");
                 return await JsonSerializer.DeserializeAsync<GithubReleaseRest>(await response.Content.ReadAsStreamAsync());
             }
 

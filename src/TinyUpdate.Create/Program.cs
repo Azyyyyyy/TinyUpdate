@@ -53,8 +53,8 @@ namespace TinyUpdate.Create
             }
             
             //Add logging
-            LoggingCreator.GlobalLevel = LogLevel.Warn;
-            LoggingCreator.AddLogBuilder(new CustomLoggerBuilder());
+            LogManager.GlobalLevel = Level.Warn;
+            LogManager.AddLogBuilder(new CustomLoggerBuilder());
             TaskScheduler.UnobservedTaskException += (sender, eventArgs) =>
             {
                 Logger.Error("Unhandled task exception has happened");

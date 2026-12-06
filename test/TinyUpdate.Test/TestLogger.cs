@@ -1,59 +1,62 @@
-﻿using System;
+using System;
+using System.Runtime.CompilerServices;
 using NUnit.Framework;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 
 namespace TinyUpdate.Test
 {
-    public class TestLogger : ILogging
+    public class TestLogger : ILogger
     {
         public TestLogger(string name)
         {
             Name = name;
         }
-        
+
         public string Name { get; }
-        public LogLevel? LogLevel { get; set; }
+        public Level? LogLevel { get; set; }
+        public bool HasStringHandler => false;
 
-        public void Debug(string message, params object[] propertyValues)
+        public ILogInterpolatedStringHandler? MakeStringHandler(Level level, int literalLength, int formattedCount) => null;
+
+        public void Log(Exception e)
         {
-            if (LoggingCreator.ShouldProcess(LogLevel, Core.Logging.LogLevel.Trace))
+            if (LogManager.ShouldProcess(LogLevel, Level.Error))
             {
-                TestContext.Out.WriteLine($"[DEBUG - {Name}]: {message}", propertyValues);
+                TestContext.Error.WriteLine($"[ERROR - {Name}]: {e.MakeExceptionMessage()}");
             }
         }
 
-        public void Information(string message, params object[] propertyValues)
+        public void Log(Level level, string message) => Log(level, message, null);
+
+        public void Log(Level level, string message, object?[]? prams)
         {
-            if (LoggingCreator.ShouldProcess(LogLevel, Core.Logging.LogLevel.Info))
+            if (!LogManager.ShouldProcess(LogLevel, level))
             {
-                TestContext.Out.WriteLine($"[INFO - {Name}]: {message}", propertyValues);
+                return;
+            }
+
+            message = prams.CanUsePrams() ? string.Format(message, prams) : message;
+            var output = $"[{level.GetShortCode()} - {Name}]: {message}";
+            if (level == Level.Error)
+            {
+                TestContext.Error.WriteLine(output);
+            }
+            else
+            {
+                TestContext.Out.WriteLine(output);
             }
         }
 
-        public void Warning(string message, params object[] propertyValues)
+#if NET6_0_OR_GREATER
+        public void Log(Level level, [InterpolatedStringHandlerArgument("", "level")] LogInterpolatedStringHandler builder)
         {
-            if (LoggingCreator.ShouldProcess(LogLevel, Core.Logging.LogLevel.Warn))
-            {
-                TestContext.Out.WriteLine($"[WARNING - {Name}]: {message}", propertyValues);
-            }
         }
-
-        public void Error(string message, params object[] propertyValues)
-        {
-            if (LoggingCreator.ShouldProcess(LogLevel, Core.Logging.LogLevel.Error))
-            {
-                TestContext.Error.WriteLine($"[ERROR - {Name}]: {message}", propertyValues);
-            }
-        }
-
-        public void Error(Exception e, params object[] propertyValues)
-        {
-            Error(e.Message, propertyValues);
-        }
+#endif
     }
-    
-    public class TestLoggerBuilder : LoggingBuilder
+
+    public class TestLoggerBuilder : LogBuilder
     {
-        public override ILogging CreateLogger(string name) => new TestLogger(name);
+        public override ILogger CreateLogger(string name) => new TestLogger(name);
     }
 }

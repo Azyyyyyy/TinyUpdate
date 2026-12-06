@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using TinyUpdate.Binary.Entry;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 using TinyUpdate.Core.Temporary;
 
@@ -11,7 +12,7 @@ namespace TinyUpdate.Binary.Delta
     /// </summary>
     public static class DeltaApplier
     {
-        private static readonly ILogging Logger = LoggingCreator.CreateLogger(nameof(DeltaApplier));
+        private static readonly ILogger Logger = LogManager.CreateLogger(nameof(DeltaApplier));
 
         /// <summary>
         /// Processes a file that has a delta update
@@ -26,7 +27,7 @@ namespace TinyUpdate.Binary.Delta
         {
             if (file.Stream == null)
             {
-                Logger.Warning("{0} was updated but we don't have the delta stream for it!", file.Filename);
+                Logger.Warn("{0} was updated but we don't have the delta stream for it!", file.Filename);
                 return false;
             }
             Logger.Debug("File was updated, applying delta update");

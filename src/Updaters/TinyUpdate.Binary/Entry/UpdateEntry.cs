@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using TinyUpdate.Binary.Extensions;
+using TinyUpdate.Core.Extensions;
 using TinyUpdate.Core.Logging;
 
 namespace TinyUpdate.Binary.Entry
@@ -11,7 +12,7 @@ namespace TinyUpdate.Binary.Entry
     /// </summary>
     public class UpdateEntry
     {
-        private readonly ILogging _logger = LoggingCreator.CreateLogger(nameof(UpdateEntry));
+        private readonly ILogger _logger = LogManager.CreateLogger(nameof(UpdateEntry));
 
         public UpdateEntry(IEnumerable<FileEntry> fileEntries)
         {
@@ -23,7 +24,7 @@ namespace TinyUpdate.Binary.Entry
 
         public UpdateEntry()
         {
-            _logger.Warning(
+            _logger.Warn(
                 "UpdateEntry has been created with nothing passed in. Only do this if you plan to load in a IAsyncEnumerable instead of a IEnumerable");
         }
 

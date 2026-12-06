@@ -22,10 +22,7 @@ namespace TinyUpdate.Core.Tests.Logging.Loggers
             _stream.Dispose();
         }
         
-        protected override string GetExceptionMessage(Exception e, object?[] props)
-        {
-            return e.Message + string.Format(ILoggingHelper.GetPropertyDetails(props) ?? string.Empty, props);
-        }
+        protected override string GetExceptionMessage(Exception e, object?[] props) => e.Message;
         
         protected override string GetWholeOutput() => _stream.ToString();
     }
